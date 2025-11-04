@@ -1,0 +1,9 @@
+/* Same styles as login but with different layout considerations for longer form */
+@import "../login/login.css";
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  /* Adjusted gap for more form fields */
+}

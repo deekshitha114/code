@@ -1,0 +1,288 @@
+.overview-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0;
+}
+
+.overview-header {
+  margin-bottom: 8px;
+}
+
+.overview-header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.overview-subtitle {
+  margin: 8px 0 0 0;
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.stat-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.15);
+  transform: translateY(-2px);
+}
+
+.stat-card.income {
+  border-top: 3px solid #10b981;
+}
+
+.stat-card.expense {
+  border-top: 3px solid #ef4444;
+}
+
+.stat-card.balance {
+  border-top: 3px solid #2563eb;
+}
+
+.stat-card.savings {
+  border-top: 3px solid #f59e0b;
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-icon {
+  font-size: 24px;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.stat-meta {
+  font-size: 12px;
+  color: var(--text-lighter);
+}
+
+.stat-progress {
+  height: 4px;
+  background-color: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 2px;
+  animation: slideIn 0.5s ease;
+}
+
+.progress-bar.income {
+  background-color: #10b981;
+  width: 70%;
+}
+
+.progress-bar.expense {
+  background-color: #ef4444;
+  width: 50%;
+}
+
+.progress-bar.balance {
+  background-color: #2563eb;
+  width: 65%;
+}
+
+.progress-bar.savings {
+  background-color: #f59e0b;
+}
+
+@keyframes slideIn {
+  from {
+    width: 0;
+  }
+}
+
+.charts-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.chart-container,
+.recent-transactions {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.chart-container h3,
+.recent-transactions h3 {
+  margin: 0 0 20px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.expense-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.expense-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.expense-info {
+  min-width: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.expense-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.expense-amount {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.expense-bar {
+  flex: 1;
+  height: 6px;
+  background-color: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.expense-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.expense-percent {
+  min-width: 35px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s ease;
+}
+
+.transaction-item:hover {
+  background-color: rgba(37, 99, 235, 0.05);
+  padding: 12px 8px;
+  margin: 0 -8px;
+  border-radius: 6px;
+}
+
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.transaction-category {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.transaction-desc {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.transaction-amount {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.transaction-amount.income {
+  color: #10b981;
+}
+
+.transaction-amount.expense {
+  color: #ef4444;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+}
